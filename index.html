@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="oled">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minibar</title>
+  <meta name="description" content="Small, fast, minimal Windows tools.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="assets/minibar.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="oled")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><img src="assets/minibar.png" alt="" width="24" height="24">iiiPingo</a>
+    <div class="toggle" role="group" aria-label="Theme">
+      <button type="button" data-set="dark">Dark</button>
+      <button type="button" data-set="oled">OLED</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-icon" src="assets/minibar.png" alt="" width="88" height="88">
+      <h1>Minibar</h1>
+      <p class="sub">Small, fast, minimal Windows tools.</p>
+      <p class="lede">One window to install, update and run every app below.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/iiiPingo/minibar/releases/latest">Download Minibar<span id="ver" class="ver" hidden></span></a>
+        <a class="btn" href="https://github.com/iiiPingo/minibar">Source</a>
+      </div>
+      <p class="note">Windows 10 and 11. Free, no account, no ads.</p>
+    </section>
+
+    <section class="apps" aria-label="Apps">
+      <a class="card" href="https://github.com/iiiPingo/echoa">
+        <img src="assets/echoa.png" alt="" width="40" height="40">
+        <div><h2>Echoa</h2><p>Volume mixer for the tray.</p></div>
+      </a>
+      <a class="card" href="https://github.com/iiiPingo/fizz">
+        <img src="assets/fizz.png" alt="" width="40" height="40">
+        <div><h2>Fizz</h2><p>In-game performance overlay.</p></div>
+      </a>
+      <a class="card" href="https://github.com/iiiPingo/juice">
+        <img src="assets/juice.png" alt="" width="40" height="40">
+        <div><h2>Juice</h2><p>Battery levels of wireless devices.</p></div>
+      </a>
+      <a class="card" href="https://github.com/iiiPingo/pour">
+        <img src="assets/pour.png" alt="" width="40" height="40">
+        <div><h2>Pour</h2><p>Video and audio downloader.</p></div>
+      </a>
+      <a class="card" href="https://github.com/iiiPingo/pulp">
+        <img src="assets/pulp.png" alt="" width="40" height="40">
+        <div><h2>Pulp</h2><p>Clipboard history and link cleaner.</p></div>
+      </a>
+      <a class="card" href="https://github.com/iiiPingo/refill">
+        <img src="assets/refill.png" alt="" width="40" height="40">
+        <div><h2>Refill</h2><p>Sorts new downloads into folders.</p></div>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://github.com/iiiPingo">github.com/iiiPingo</a>
+    <p>Plus a few private tools, like Tonic and Ramune.</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
