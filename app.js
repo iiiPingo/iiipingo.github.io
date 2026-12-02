@@ -23,22 +23,26 @@
 })();
 
 // Latest Minibar version from GitHub's public API, cached for an hour.
-// If the request fails or is rate-limited, the button just says "Download Minibar".
+// If the release has a Minibar-Setup-*.exe, the button downloads it directly.
+// If the request fails or is rate-limited, the button just says "Download Minibar"
+// and links to the releases page.
 (function () {
   var el = document.getElementById("ver");
   if (!el) return;
-  var KEY = "minibar-tag";
+  var btn = el.parentNode;
+  var KEY = "minibar-rel";
   var HOUR = 3600 * 1000;
 
-  function show(tag) {
+  function show(tag, url) {
     if (!tag) return;
+    if (url) btn.href = url;
     el.textContent = tag.charAt(0) === "v" ? tag : "v" + tag;
     el.hidden = false;
   }
 
   try {
     var cached = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (cached && Date.now() - cached.t < HOUR) { show(cached.tag); return; }
+    if (cached && Date.now() - cached.t < HOUR) { show(cached.tag, cached.url); return; }
   } catch (e) {}
 
   fetch("https://api.github.com/repos/iiiPingo/minibar/releases/latest", {
@@ -49,8 +53,12 @@
       if (!data || !data.tag_name) return;
       var tag = String(data.tag_name).replace(/^minibar[-_ ]?/i, "");
       if (!/^v?\d+(\.\d+)*$/.test(tag)) return;
-      show(tag);
-      try { localStorage.setItem(KEY, JSON.stringify({ tag: tag, t: Date.now() })); } catch (e) {}
+      var url = null;
+      (data.assets || []).forEach(function (a) {
+        if (!url && /^Minibar-Setup-.*\.exe$/i.test(a.name)) url = a.browser_download_url;
+      });
+      show(tag, url);
+      try { localStorage.setItem(KEY, JSON.stringify({ tag: tag, url: url, t: Date.now() })); } catch (e) {}
     })
     .catch(function () {});
 })();
