@@ -41,41 +41,181 @@
         <a class="btn primary" href="https://github.com/iiiPingo/minibar/releases/latest">Download Minibar<span id="ver" class="ver" hidden></span></a>
         <a class="btn" href="https://github.com/iiiPingo/minibar">Source</a>
       </div>
-      <p class="note">Windows 10 and 11. Free, no account, no ads.</p>
+      <p class="note">Windows 10 and 11. Free, no account, no ads.<br>Native Windows apps. Most idle under 30 MB of memory.</p>
     </section>
 
+    <section class="tour" aria-label="Minibar preview">
+      <a id="tour-link" href="assets/shots/minibar-apps.webp"><img id="tour-img" src="assets/shots/minibar-apps.webp" width="1760" height="1360" alt="Minibar Apps page with start, stop and startup switches for each app"></a>
+      <div class="tabs" role="group" aria-label="Minibar pages">
+        <button type="button" data-shot="minibar-apps" data-alt="Minibar Apps page with start, stop and startup switches for each app" aria-pressed="true">Apps</button>
+        <button type="button" data-shot="minibar-updates" data-alt="Minibar Updates page showing every app up to date" aria-pressed="false">Updates</button>
+        <button type="button" data-shot="minibar-displays" data-alt="Minibar Displays page with brightness sliders for each screen" aria-pressed="false">Displays</button>
+        <button type="button" data-shot="minibar-memory" data-alt="Minibar Memory page listing the apps using the most RAM" aria-pressed="false">Memory</button>
+      </div>
+    </section>
+
+    <p class="hint">Pick an app to preview it.</p>
     <section class="apps" aria-label="Apps">
-      <a class="card" href="https://github.com/iiiPingo/echoa">
+      <a class="card" data-app="echoa" href="https://github.com/iiiPingo/echoa">
         <img src="assets/echoa.png" alt="" width="40" height="40">
         <div><h2>Echoa</h2><p>Volume mixer for the tray.</p></div>
       </a>
-      <a class="card" href="https://github.com/iiiPingo/fizz">
+      <a class="card" data-app="fizz" href="https://github.com/iiiPingo/fizz">
         <img src="assets/fizz.png" alt="" width="40" height="40">
         <div><h2>Fizz</h2><p>In-game performance overlay.</p></div>
       </a>
-      <a class="card" href="https://github.com/iiiPingo/juice">
+      <a class="card" data-app="juice" href="https://github.com/iiiPingo/juice">
         <img src="assets/juice.png" alt="" width="40" height="40">
         <div><h2>Juice</h2><p>Battery levels of wireless devices.</p></div>
       </a>
-      <a class="card" href="https://github.com/iiiPingo/pour">
+      <a class="card" data-app="pour" href="https://github.com/iiiPingo/pour">
         <img src="assets/pour.png" alt="" width="40" height="40">
         <div><h2>Pour</h2><p>Video and audio downloader.</p></div>
       </a>
-      <a class="card" href="https://github.com/iiiPingo/pulp">
+      <a class="card" data-app="pulp" href="https://github.com/iiiPingo/pulp">
         <img src="assets/pulp.png" alt="" width="40" height="40">
         <div><h2>Pulp</h2><p>Clipboard history and link cleaner.</p></div>
       </a>
-      <a class="card" href="https://github.com/iiiPingo/refill">
+      <a class="card" data-app="refill" href="https://github.com/iiiPingo/refill">
         <img src="assets/refill.png" alt="" width="40" height="40">
         <div><h2>Refill</h2><p>Sorts new downloads into folders.</p></div>
       </a>
+
+      <section class="preview" id="p-echoa" aria-label="Echoa preview" hidden>
+        <div class="preview-in">
+          <div class="preview-head">
+            <ul>
+              <li>One click sets the default Windows output.</li>
+              <li>Per-app volumes, remembered for every device.</li>
+              <li>Finds the song your PC is playing.</li>
+            </ul>
+            <div class="preview-actions">
+              <a class="btn primary" href="https://github.com/iiiPingo/echoa/releases/latest">Download Echoa</a>
+              <a class="btn" href="https://github.com/iiiPingo/echoa">GitHub</a>
+            </div>
+          </div>
+          <div class="shots">
+          <figure data-pair style="--w:380px;--r:0.798"><a href="assets/shots/echoa-flyout.webp"><img src="assets/shots/echoa-flyout.webp" width="760" height="952" alt="Echoa flyout with device and app volume sliders" loading="lazy"></a><figcaption>Tray flyout</figcaption></figure>
+          <figure data-pair style="--w:800px;--r:1.250"><a href="assets/shots/echoa-devices.webp"><img src="assets/shots/echoa-devices.webp" width="1600" height="1280" alt="Echoa window showing settings for one device" loading="lazy"></a><figcaption>Device settings</figcaption></figure>
+          </div>
+          <p class="mem">About 16 MB of memory when idle.</p>
+        </div>
+      </section>
+
+      <section class="preview" id="p-fizz" aria-label="Fizz preview" hidden>
+        <div class="preview-in">
+          <div class="preview-head">
+            <ul>
+              <li>FPS, 1% low, temperatures, load, RAM and VRAM.</li>
+              <li>Click-through overlay. Nothing is injected into games.</li>
+              <li>CPU temperature needs the free PawnIO driver.</li>
+            </ul>
+            <div class="preview-actions">
+              <a class="btn primary" href="https://github.com/iiiPingo/fizz/releases/latest">Download Fizz</a>
+              <a class="btn" href="https://github.com/iiiPingo/fizz">GitHub</a>
+            </div>
+          </div>
+          <div class="shots">
+          <figure data-bare style="--w:340px"><a href="assets/shots/fizz-full.webp"><img src="assets/shots/fizz-full.webp" width="673" height="593" alt="Fizz overlay listing frame rate, temperatures and memory" loading="lazy"></a><figcaption>Full overlay</figcaption></figure>
+          <figure data-bare style="--w:540px"><a href="assets/shots/fizz-bar.webp"><img src="assets/shots/fizz-bar.webp" width="1314" height="177" alt="Fizz overlay as a single horizontal bar" loading="lazy"></a><figcaption>Compact bar</figcaption></figure>
+          </div>
+          <p class="mem">About 26 MB of memory when idle.</p>
+        </div>
+      </section>
+
+      <section class="preview" id="p-juice" aria-label="Juice preview" hidden>
+        <div class="preview-in">
+          <div class="preview-head">
+            <ul>
+              <li>Battery rings in the tray and a bar for every device.</li>
+              <li>Low-battery alerts, renaming and hiding.</li>
+              <li>Bluetooth, AirPods, Logitech, Xbox controllers and more.</li>
+            </ul>
+            <div class="preview-actions">
+              <a class="btn primary" href="https://github.com/iiiPingo/juice/releases/latest">Download Juice</a>
+              <a class="btn" href="https://github.com/iiiPingo/juice">GitHub</a>
+            </div>
+          </div>
+          <div class="shots">
+          <figure data-bare style="--w:460px"><a href="assets/shots/juice-flyout.webp"><img src="assets/shots/juice-flyout.webp" width="1469" height="1134" alt="Juice flyout with battery bars for earbuds, headphones, mouse and controller" loading="lazy"></a><figcaption>Battery flyout</figcaption></figure>
+          <figure data-bare style="--w:300px"><a href="assets/shots/juice-tray.webp"><img src="assets/shots/juice-tray.webp" width="728" height="231" alt="Juice battery ring icons in the taskbar" loading="lazy"></a><figcaption>Tray rings</figcaption></figure>
+          </div>
+          <p class="mem">About 3 MB of memory when idle.</p>
+        </div>
+      </section>
+
+      <section class="preview" id="p-pour" aria-label="Pour preview" hidden>
+        <div class="preview-in">
+          <div class="preview-head">
+            <ul>
+              <li>MP4 or MP3 up to 2K, or a GIF of up to 60 seconds.</li>
+              <li>Copy a link and click the notification, or press Ctrl+Alt+D.</li>
+              <li>Whole playlists, plus an optional osu! Mode.</li>
+            </ul>
+            <div class="preview-actions">
+              <a class="btn primary" href="https://github.com/iiiPingo/pour/releases/latest">Download Pour</a>
+              <a class="btn" href="https://github.com/iiiPingo/pour">GitHub</a>
+            </div>
+          </div>
+          <div class="shots">
+          <figure data-pair style="--w:412px;--r:0.888"><a href="assets/shots/pour-main.webp"><img src="assets/shots/pour-main.webp" width="824" height="928" alt="Pour window with three downloads in its list" loading="lazy"></a><figcaption>Downloads</figcaption></figure>
+          <figure data-pair style="--w:484px;--r:0.773"><a href="assets/shots/pour-osu.webp"><img src="assets/shots/pour-osu.webp" width="968" height="1252" alt="Pour osu! Mode mixing parts of two skins" loading="lazy"></a><figcaption>osu! skin mixing</figcaption></figure>
+          </div>
+          <p class="mem">About 25 MB of memory when idle.</p>
+        </div>
+      </section>
+
+      <section class="preview" id="p-pulp" aria-label="Pulp preview" hidden>
+        <div class="preview-in">
+          <div class="preview-head">
+            <ul>
+              <li>Searchable history of text, links, files and images.</li>
+              <li>Ctrl+Alt+V opens it, Enter pastes.</li>
+              <li>Strips tracking from links and skips password manager entries.</li>
+            </ul>
+            <div class="preview-actions">
+              <a class="btn primary" href="https://github.com/iiiPingo/pulp/releases/latest">Download Pulp</a>
+              <a class="btn" href="https://github.com/iiiPingo/pulp">GitHub</a>
+            </div>
+          </div>
+          <div class="shots">
+          <figure style="--w:420px"><a href="assets/shots/pulp-history.webp"><img src="assets/shots/pulp-history.webp" width="1005" height="1373" alt="Pulp window listing copied text, a link, an image and files" loading="lazy"></a><figcaption>Clipboard history</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="preview" id="p-refill" aria-label="Refill preview" hidden>
+        <div class="preview-in">
+          <div class="preview-head">
+            <ul>
+              <li>Moves finished downloads into tidy folders.</li>
+              <li>Every move has Undo. It never overwrites or deletes on its own.</li>
+              <li>Only touches files that arrive after you set it up.</li>
+            </ul>
+            <div class="preview-actions">
+              <a class="btn primary" href="https://github.com/iiiPingo/refill/releases/latest">Download Refill</a>
+              <a class="btn" href="https://github.com/iiiPingo/refill">GitHub</a>
+            </div>
+          </div>
+          <div class="shots">
+          <figure style="--w:640px"><a href="assets/shots/refill-home.webp"><img src="assets/shots/refill-home.webp" width="1760" height="1320" alt="Refill home page with folder counts and recent moves" loading="lazy"></a><figcaption>Home</figcaption></figure>
+          <figure style="--w:400px"><a href="assets/shots/refill-popup.webp"><img src="assets/shots/refill-popup.webp" width="960" height="164" alt="Refill popup with Undo and Show buttons" loading="lazy"></a><figcaption>After each move</figcaption></figure>
+          </div>
+          <p class="mem">About 9 MB of memory when idle.</p>
+        </div>
+      </section>
     </section>
   </main>
 
   <footer>
     <a href="https://github.com/iiiPingo">github.com/iiiPingo</a>
-    <p>Plus a few private tools, like Tonic and Ramune.</p>
+    <p>Tonic and Ramune are personal builds and not available for download.</p>
   </footer>
+
+  <dialog class="zoom" aria-label="Screenshot">
+    <img alt="">
+    <p>Click anywhere or press Esc to close.</p>
+  </dialog>
 
   <script src="app.js" defer></script>
 </body>

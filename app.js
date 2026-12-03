@@ -62,3 +62,119 @@
     })
     .catch(function () {});
 })();
+
+// App previews: clicking a card drops its preview in under that row.
+// Without JavaScript (or with Ctrl/middle click) the card is a normal link to GitHub.
+(function () {
+  var grid = document.querySelector(".apps");
+  if (!grid) return;
+  var cards = [].slice.call(grid.querySelectorAll(".card[data-app]"));
+  var current = null;
+
+  function panel(card) { return document.getElementById("p-" + card.dataset.app); }
+
+  cards.forEach(function (c) {
+    c.setAttribute("role", "button");
+    c.setAttribute("aria-expanded", "false");
+    c.setAttribute("aria-controls", "p-" + c.dataset.app);
+  });
+
+  // Put the panel after the last card in the picked card's row, however many columns there are.
+  function place(card) {
+    var cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+    var i = cards.indexOf(card);
+    var last = cards[Math.min(cards.length - 1, i - (i % cols) + cols - 1)];
+    var p = panel(card);
+    if (last.nextElementSibling !== p) grid.insertBefore(p, last.nextElementSibling);
+  }
+
+  function close() {
+    if (!current) return;
+    var p = panel(current);
+    current.setAttribute("aria-expanded", "false");
+    p.classList.remove("open");
+    p.hidden = true;
+    current = null;
+  }
+
+  function open(card, scroll) {
+    close();
+    current = card;
+    card.setAttribute("aria-expanded", "true");
+    place(card);
+    var p = panel(card);
+    p.hidden = false;
+    void p.offsetHeight; // let the closed state apply first, so it animates
+    p.classList.add("open");
+    if (scroll) {
+      var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setTimeout(function () { card.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); }, calm ? 0 : 300);
+    }
+  }
+
+  function toggle(card) {
+    if (current === card) {
+      close();
+      history.replaceState(null, "", location.pathname + location.search);
+    } else {
+      open(card, true);
+      history.replaceState(null, "", "#" + card.dataset.app);
+    }
+  }
+
+  cards.forEach(function (c) {
+    c.addEventListener("click", function (e) {
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      toggle(c);
+    });
+    c.addEventListener("keydown", function (e) {
+      if (e.key === " ") { e.preventDefault(); toggle(c); }
+    });
+  });
+
+  window.addEventListener("resize", function () { if (current) place(current); });
+
+  // Links like iiipingo.dev/#juice open that preview
+  function fromHash() {
+    var card = cards.filter(function (c) { return "#" + c.dataset.app === location.hash; })[0];
+    if (card && card !== current) open(card, true);
+  }
+  window.addEventListener("hashchange", fromHash);
+  // on first load, wait until the page has settled or the scroll gets lost
+  if (document.readyState === "complete") fromHash();
+  else window.addEventListener("load", fromHash);
+})();
+
+// Minibar page tabs
+(function () {
+  var img = document.getElementById("tour-img");
+  var link = document.getElementById("tour-link");
+  if (!img || !link) return;
+  var tabs = [].slice.call(document.querySelectorAll(".tabs button"));
+  tabs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var src = "assets/shots/" + b.dataset.shot + ".webp";
+      img.src = src;
+      img.alt = b.dataset.alt;
+      link.href = src;
+      tabs.forEach(function (t) { t.setAttribute("aria-pressed", String(t === b)); });
+    });
+  });
+})();
+
+// Click a screenshot to see it full size
+(function () {
+  var box = document.querySelector("dialog.zoom");
+  if (!box || !box.showModal) return;
+  var big = box.querySelector("img");
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest(".shots a, #tour-link") : null;
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    big.src = a.getAttribute("href");
+    big.alt = a.querySelector("img").alt;
+    box.showModal();
+  });
+  box.addEventListener("click", function () { box.close(); });
+})();
