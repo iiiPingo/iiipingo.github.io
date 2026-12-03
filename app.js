@@ -149,30 +149,48 @@
 // Minibar page tabs
 (function () {
   var img = document.getElementById("tour-img");
+  var dark = document.getElementById("tour-img-dark");
   var link = document.getElementById("tour-link");
-  if (!img || !link) return;
-  var tabs = [].slice.call(document.querySelectorAll(".tabs button"));
+  var text = document.getElementById("tour-text");
+  if (!img || !dark || !link) return;
+  var tabs = [].slice.call(document.querySelectorAll(".tour .tabs button"));
   tabs.forEach(function (b) {
     b.addEventListener("click", function () {
-      var src = "assets/shots/" + b.dataset.shot + ".webp";
-      img.src = src;
+      var base = "assets/shots/" + b.dataset.shot;
+      img.src = base + "-oled.webp";
+      dark.src = base + "-dark.webp";
       img.alt = b.dataset.alt;
-      link.href = src;
+      link.href = img.getAttribute("src");
+      if (text) text.textContent = b.dataset.text;
       tabs.forEach(function (t) { t.setAttribute("aria-pressed", String(t === b)); });
     });
   });
 })();
 
-// Click a screenshot to see it full size
+// osu! Mode tabs inside the Pour preview
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll(".mode .tabs button"));
+  tabs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      tabs.forEach(function (t) {
+        t.setAttribute("aria-pressed", String(t === b));
+        document.getElementById(t.dataset.pane).hidden = t !== b;
+      });
+    });
+  });
+})();
+
+// Click a screenshot to see it full size, in the theme that is showing
 (function () {
   var box = document.querySelector("dialog.zoom");
   if (!box || !box.showModal) return;
   var big = box.querySelector("img");
   document.addEventListener("click", function (e) {
-    var a = e.target.closest ? e.target.closest(".shots a, #tour-link") : null;
+    var a = e.target.closest ? e.target.closest(".shots a, .pane a, #tour-link") : null;
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    big.src = a.getAttribute("href");
+    var shown = document.documentElement.dataset.theme === "dark" && a.querySelector(".t-dark");
+    big.src = shown ? shown.getAttribute("src") : a.getAttribute("href");
     big.alt = a.querySelector("img").alt;
     box.showModal();
   });

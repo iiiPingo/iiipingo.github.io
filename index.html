@@ -45,13 +45,15 @@
     </section>
 
     <section class="tour" aria-label="Minibar preview">
-      <a id="tour-link" href="assets/shots/minibar-apps.webp"><img id="tour-img" src="assets/shots/minibar-apps.webp" width="1760" height="1360" alt="Minibar Apps page with start, stop and startup switches for each app"></a>
+      <a id="tour-link" href="assets/shots/minibar-apps-oled.webp"><span class="duo"><img id="tour-img" src="assets/shots/minibar-apps-oled.webp" width="1760" height="1360" alt="Minibar Apps page with start, stop and startup switches for each app"><img id="tour-img-dark" class="t-dark" src="assets/shots/minibar-apps-dark.webp" width="1760" height="1360" alt="" aria-hidden="true"></span></a>
       <div class="tabs" role="group" aria-label="Minibar pages">
-        <button type="button" data-shot="minibar-apps" data-alt="Minibar Apps page with start, stop and startup switches for each app" aria-pressed="true">Apps</button>
-        <button type="button" data-shot="minibar-updates" data-alt="Minibar Updates page showing every app up to date" aria-pressed="false">Updates</button>
-        <button type="button" data-shot="minibar-displays" data-alt="Minibar Displays page with brightness sliders for each screen" aria-pressed="false">Displays</button>
-        <button type="button" data-shot="minibar-memory" data-alt="Minibar Memory page listing the apps using the most RAM" aria-pressed="false">Memory</button>
+        <button type="button" data-shot="minibar-apps" data-alt="Minibar Apps page with start, stop and startup switches for each app" data-text="Install each app from GitHub in one click, start or stop it, set it to start with Windows, and open its folders and logs." aria-pressed="true">Apps</button>
+        <button type="button" data-shot="minibar-updates" data-alt="Minibar Updates page showing every app up to date" data-text="Updates come from each app's releases, with a backup you can roll back to. Auto can be switched on per app." aria-pressed="false">Updates</button>
+        <button type="button" data-shot="minibar-displays" data-alt="Minibar Displays page with brightness sliders for each screen" data-text="Brightness for every screen, a night schedule, refresh rate and input switching." aria-pressed="false">Displays</button>
+        <button type="button" data-shot="minibar-memory" data-alt="Minibar Memory page listing the apps using the most RAM" data-text="The apps using the most RAM, each with a Close button, plus Clean RAM." aria-pressed="false">Memory</button>
       </div>
+      <p id="tour-text" class="tour-text" aria-live="polite">Install each app from GitHub in one click, start or stop it, set it to start with Windows, and open its folders and logs.</p>
+      <p class="tour-more">It also backs up every app's settings to one zip, themes them all at once, and keeps Juice batteries and Refill's last move in its side menu.</p>
     </section>
 
     <p class="hint">Pick an app to preview it.</p>
@@ -84,20 +86,24 @@
       <section class="preview" id="p-echoa" aria-label="Echoa preview" hidden>
         <div class="preview-in">
           <div class="preview-head">
-            <ul>
-              <li>One click sets the default Windows output.</li>
-              <li>Per-app volumes, remembered for every device.</li>
-              <li>Finds the song your PC is playing.</li>
-            </ul>
+            <p class="lead">A tray flyout for your devices, app volumes and what's playing.</p>
             <div class="preview-actions">
               <a class="btn primary" href="https://github.com/iiiPingo/echoa/releases/latest">Download Echoa</a>
               <a class="btn" href="https://github.com/iiiPingo/echoa">GitHub</a>
             </div>
           </div>
           <div class="shots">
-          <figure data-pair style="--w:380px;--r:0.798"><a href="assets/shots/echoa-flyout.webp"><img src="assets/shots/echoa-flyout.webp" width="760" height="952" alt="Echoa flyout with device and app volume sliders" loading="lazy"></a><figcaption>Tray flyout</figcaption></figure>
-          <figure data-pair style="--w:800px;--r:1.250"><a href="assets/shots/echoa-devices.webp"><img src="assets/shots/echoa-devices.webp" width="1600" height="1280" alt="Echoa window showing settings for one device" loading="lazy"></a><figcaption>Device settings</figcaption></figure>
+          <figure data-pair style="--w:380px;--r:0.798"><a href="assets/shots/echoa-flyout-oled.webp"><span class="duo"><img src="assets/shots/echoa-flyout-oled.webp" width="760" height="952" alt="Echoa flyout with device and app volume sliders" loading="lazy"><img class="t-dark" src="assets/shots/echoa-flyout-dark.webp" width="760" height="952" alt="" aria-hidden="true" loading="lazy"></span></a><figcaption>Tray flyout</figcaption></figure>
+          <figure data-pair style="--w:800px;--r:1.250"><a href="assets/shots/echoa-devices-oled.webp"><span class="duo"><img src="assets/shots/echoa-devices-oled.webp" width="1600" height="1280" alt="Echoa window showing settings for one device" loading="lazy"><img class="t-dark" src="assets/shots/echoa-devices-dark.webp" width="1600" height="1280" alt="" aria-hidden="true" loading="lazy"></span></a><figcaption>Device settings</figcaption></figure>
           </div>
+          <dl class="facts">
+            <div><dt>Switch outputs</dt><dd>One click makes a device the Windows default. Scroll on the tray icon to change the volume.</dd></div>
+            <div><dt>App volumes</dt><dd>A slider for every app, remembered for each device.</dd></div>
+            <div><dt>Auto-switch rules</dt><dd>Choose what takes over when a device connects or drops, stop a USB headset from grabbing the output, or limit its volume.</dd></div>
+            <div><dt>Microphones</dt><dd>Click a microphone to make it the default for every app.</dd></div>
+            <div><dt>Now playing</dt><dd>Cover art and media controls at the top of the flyout.</dd></div>
+            <div><dt>Song finder</dt><dd>Names the song playing in a game, video or stream, and keeps a history.</dd></div>
+          </dl>
           <p class="mem">About 16 MB of memory when idle.</p>
         </div>
       </section>
@@ -105,20 +111,24 @@
       <section class="preview" id="p-fizz" aria-label="Fizz preview" hidden>
         <div class="preview-in">
           <div class="preview-head">
-            <ul>
-              <li>FPS, 1% low, temperatures, load, RAM and VRAM.</li>
-              <li>Click-through overlay. Nothing is injected into games.</li>
-              <li>CPU temperature needs the free PawnIO driver.</li>
-            </ul>
+            <p class="lead">An overlay that shows how your PC is doing while you play.</p>
             <div class="preview-actions">
               <a class="btn primary" href="https://github.com/iiiPingo/fizz/releases/latest">Download Fizz</a>
               <a class="btn" href="https://github.com/iiiPingo/fizz">GitHub</a>
             </div>
           </div>
           <div class="shots">
-          <figure data-bare style="--w:340px"><a href="assets/shots/fizz-full.webp"><img src="assets/shots/fizz-full.webp" width="673" height="593" alt="Fizz overlay listing frame rate, temperatures and memory" loading="lazy"></a><figcaption>Full overlay</figcaption></figure>
-          <figure data-bare style="--w:540px"><a href="assets/shots/fizz-bar.webp"><img src="assets/shots/fizz-bar.webp" width="1314" height="177" alt="Fizz overlay as a single horizontal bar" loading="lazy"></a><figcaption>Compact bar</figcaption></figure>
+          <figure data-bare style="--w:340px"><a href="assets/shots/fizz-full.webp"><img src="assets/shots/fizz-full.webp" width="910" height="1409" alt="Fizz overlay over a game listing frame rate, temperatures, load and memory" loading="lazy"></a><figcaption>Full</figcaption></figure>
+          <figure data-bare style="--w:260px"><a href="assets/shots/fizz-minimal.webp"><img src="assets/shots/fizz-minimal.webp" width="680" height="558" alt="Fizz minimal overlay over a game" loading="lazy"></a><figcaption>Minimal preset</figcaption></figure>
           </div>
+          <dl class="facts">
+            <div><dt>What it shows</dt><dd>FPS, 1% low and frame time, GPU and CPU temperature, load, clocks and power, RAM, VRAM, disk, network, time and present mode. Pick and reorder them.</dd></div>
+            <div><dt>Out of the way</dt><dd>A click-through window with nothing injected into games. It appears when a game is in front and hides on the desktop.</dd></div>
+            <div><dt>Presets</dt><dd>Full, minimal or your own, per game, stacked or in one bar.</dd></div>
+            <div><dt>Hotkeys</dt><dd>Ctrl+Alt+F shows or hides, Ctrl+Alt+L changes the layout, Ctrl+Alt+P picks the next preset.</dd></div>
+            <div><dt>After you play</dt><dd>A session summary, plus optional CSV logs.</dd></div>
+            <div><dt>Good to know</dt><dd>CPU temperature needs the free PawnIO driver, which some anti-cheats such as FACEIT may block. Run games in borderless mode.</dd></div>
+          </dl>
           <p class="mem">About 26 MB of memory when idle.</p>
         </div>
       </section>
@@ -126,20 +136,22 @@
       <section class="preview" id="p-juice" aria-label="Juice preview" hidden>
         <div class="preview-in">
           <div class="preview-head">
-            <ul>
-              <li>Battery rings in the tray and a bar for every device.</li>
-              <li>Low-battery alerts, renaming and hiding.</li>
-              <li>Bluetooth, AirPods, Logitech, Xbox controllers and more.</li>
-            </ul>
+            <p class="lead">Battery levels of your wireless devices, right in the tray.</p>
             <div class="preview-actions">
               <a class="btn primary" href="https://github.com/iiiPingo/juice/releases/latest">Download Juice</a>
               <a class="btn" href="https://github.com/iiiPingo/juice">GitHub</a>
             </div>
           </div>
           <div class="shots">
-          <figure data-bare style="--w:460px"><a href="assets/shots/juice-flyout.webp"><img src="assets/shots/juice-flyout.webp" width="1469" height="1134" alt="Juice flyout with battery bars for earbuds, headphones, mouse and controller" loading="lazy"></a><figcaption>Battery flyout</figcaption></figure>
-          <figure data-bare style="--w:300px"><a href="assets/shots/juice-tray.webp"><img src="assets/shots/juice-tray.webp" width="728" height="231" alt="Juice battery ring icons in the taskbar" loading="lazy"></a><figcaption>Tray rings</figcaption></figure>
+          <figure data-bare style="--w:400px"><a href="assets/shots/juice-flyout-oled.webp"><span class="duo"><img src="assets/shots/juice-flyout-oled.webp" width="672" height="600" alt="Juice flyout with battery bars for earbuds, headphones, mouse and controller" loading="lazy"><img class="t-dark" src="assets/shots/juice-flyout-dark.webp" width="672" height="600" alt="" aria-hidden="true" loading="lazy"></span></a><figcaption>Flyout</figcaption></figure>
+          <figure data-bare style="--w:320px"><a href="assets/shots/juice-tray-oled.webp"><span class="duo"><img src="assets/shots/juice-tray-oled.webp" width="720" height="192" alt="Juice battery ring icons for a controller, earbuds, mouse and headphones" loading="lazy"><img class="t-dark" src="assets/shots/juice-tray-dark.webp" width="720" height="192" alt="" aria-hidden="true" loading="lazy"></span></a><figcaption>Tray rings</figcaption></figure>
           </div>
+          <dl class="facts">
+            <div><dt>Tray rings</dt><dd>One icon per device. The ring is the battery: green while charging, amber or red when it runs low.</dd></div>
+            <div><dt>Flyout and widget</dt><dd>A bar for every device, with left, right and case for AirPods. There is a desktop widget too.</dd></div>
+            <div><dt>Alerts and names</dt><dd>Low-battery alerts, plus renaming and hiding devices.</dd></div>
+            <div><dt>What it reads</dt><dd>Bluetooth devices that show a battery in Windows, AirPods and Beats, Logitech (Unifying, Bolt, Lightspeed), SteelSeries Arctis Nova 5, Attack Shark, Ajazz, ATK and VXE receivers, and Xbox and GameSir controllers.</dd></div>
+          </dl>
           <p class="mem">About 3 MB of memory when idle.</p>
         </div>
       </section>
@@ -147,19 +159,64 @@
       <section class="preview" id="p-pour" aria-label="Pour preview" hidden>
         <div class="preview-in">
           <div class="preview-head">
-            <ul>
-              <li>MP4 or MP3 up to 2K, or a GIF of up to 60 seconds.</li>
-              <li>Copy a link and click the notification, or press Ctrl+Alt+D.</li>
-              <li>Whole playlists, plus an optional osu! Mode.</li>
-            </ul>
+            <p class="lead">A video and audio downloader for the tray, powered by yt-dlp.</p>
             <div class="preview-actions">
               <a class="btn primary" href="https://github.com/iiiPingo/pour/releases/latest">Download Pour</a>
               <a class="btn" href="https://github.com/iiiPingo/pour">GitHub</a>
             </div>
           </div>
           <div class="shots">
-          <figure data-pair style="--w:412px;--r:0.888"><a href="assets/shots/pour-main.webp"><img src="assets/shots/pour-main.webp" width="824" height="928" alt="Pour window with three downloads in its list" loading="lazy"></a><figcaption>Downloads</figcaption></figure>
-          <figure data-pair style="--w:484px;--r:0.773"><a href="assets/shots/pour-osu.webp"><img src="assets/shots/pour-osu.webp" width="968" height="1252" alt="Pour osu! Mode mixing parts of two skins" loading="lazy"></a><figcaption>osu! skin mixing</figcaption></figure>
+          <figure style="--w:412px"><a href="assets/shots/pour-main-oled.webp"><span class="duo"><img src="assets/shots/pour-main-oled.webp" width="824" height="928" alt="Pour window with three downloads in its list" loading="lazy"><img class="t-dark" src="assets/shots/pour-main-dark.webp" width="824" height="928" alt="" aria-hidden="true" loading="lazy"></span></a><figcaption>Downloads</figcaption></figure>
+          </div>
+          <dl class="facts">
+            <div><dt>Formats</dt><dd>MP4 or MP3 at Best, 2K, 1080p or 720p, or a GIF of any part up to 60 seconds.</dd></div>
+            <div><dt>Quick start</dt><dd>Copy a link anywhere and click the notification, or press Ctrl+Alt+D.</dd></div>
+            <div><dt>Queue and playlists</dt><dd>Up to 4 downloads at once. Playlists get their own folder.</dd></div>
+            <div><dt>Setup</dt><dd>yt-dlp and ffmpeg are fetched on first run (about 150 MB, once), and yt-dlp stays updated.</dd></div>
+          </dl>
+          <div class="mode">
+            <h3>osu! Mode</h3>
+            <p>Optional, switched on in Pour's settings. It turns Pour pink and adds tools for osu! stable and lazer.</p>
+            <div class="tabs" role="group" aria-label="osu! Mode pages">
+              <button type="button" data-pane="osu-download" aria-pressed="true">Download</button>
+              <button type="button" data-pane="osu-render" aria-pressed="false">Render</button>
+              <button type="button" data-pane="osu-mix" aria-pressed="false">Mix</button>
+              <button type="button" data-pane="osu-presets" aria-pressed="false">Presets</button>
+            </div>
+            <div class="pane" id="osu-download">
+              <a href="assets/shots/pour-osu-download-oled.webp"><span class="duo"><img src="assets/shots/pour-osu-download-oled.webp" width="968" height="1252" alt="Pour osu! Mode download tab with beatmaps being imported" loading="lazy"><img class="t-dark" src="assets/shots/pour-osu-download-dark.webp" width="968" height="1252" alt="" aria-hidden="true" loading="lazy"></span></a>
+              <ul>
+                <li>Paste a beatmap or skin link and Pour imports it into lazer or stable.</li>
+                <li>Beatmaps come from public mirrors.</li>
+                <li>If osu! isn't open yet, the file waits for it. You can include a map's background video, or have Pour open lazer.</li>
+              </ul>
+            </div>
+            <div class="pane" id="osu-render" hidden>
+              <a href="assets/shots/pour-osu-render-oled.webp"><span class="duo"><img src="assets/shots/pour-osu-render-oled.webp" width="968" height="1252" alt="Pour osu! Mode render tab with a replay and render settings" loading="lazy"><img class="t-dark" src="assets/shots/pour-osu-render-dark.webp" width="968" height="1252" alt="" aria-hidden="true" loading="lazy"></span></a>
+              <ul>
+                <li>Picks up your latest replay, or drop in an .osr file (osu!standard).</li>
+                <li>Makes an MP4 at 1080p60, 720p60 or a smaller Discord size, on your GPU when it can.</li>
+                <li>Choose the skin, background dim and volume, the PP counter, hit error bar and storyboard, or a clean play without judgements.</li>
+                <li>Open the video when it's done, or "Render as link" uploads it to Catbox and copies a link that plays in Discord.</li>
+                <li>The renderer, danser-go (about 35 MB), is fetched the first time.</li>
+              </ul>
+            </div>
+            <div class="pane" id="osu-mix" hidden>
+              <a href="assets/shots/pour-osu-mix-oled.webp"><span class="duo"><img src="assets/shots/pour-osu-mix-oled.webp" width="968" height="1252" alt="Pour osu! Mode mixing parts of two skins" loading="lazy"><img class="t-dark" src="assets/shots/pour-osu-mix-dark.webp" width="968" height="1252" alt="" aria-hidden="true" loading="lazy"></span></a>
+              <ul>
+                <li>Take hitsounds, menu audio, interface, cursor or gameplay from other skins.</li>
+                <li>Tweaks: mute combo break, slider or fail sounds, even out hitsound volume, hide 300s, misses, hit lighting or follow points, and change the cursor and combo colours.</li>
+                <li>Change several skins at once, or export the result as .osk.</li>
+              </ul>
+            </div>
+            <div class="pane" id="osu-presets" hidden>
+              <a href="assets/shots/pour-osu-presets-oled.webp"><span class="duo"><img src="assets/shots/pour-osu-presets-oled.webp" width="968" height="1252" alt="Pour osu! Mode list of saved skin presets" loading="lazy"><img class="t-dark" src="assets/shots/pour-osu-presets-dark.webp" width="968" height="1252" alt="" aria-hidden="true" loading="lazy"></span></a>
+              <ul>
+                <li>Save any parts of a skin as a preset, or keep a whole mix as one.</li>
+                <li>Play a preset's sounds before you use it.</li>
+                <li>A skin changed in place is backed up first, so you can restore it.</li>
+              </ul>
+            </div>
           </div>
           <p class="mem">About 25 MB of memory when idle.</p>
         </div>
@@ -168,39 +225,46 @@
       <section class="preview" id="p-pulp" aria-label="Pulp preview" hidden>
         <div class="preview-in">
           <div class="preview-head">
-            <ul>
-              <li>Searchable history of text, links, files and images.</li>
-              <li>Ctrl+Alt+V opens it, Enter pastes.</li>
-              <li>Strips tracking from links and skips password manager entries.</li>
-            </ul>
+            <p class="lead">A searchable history of everything you copy.</p>
             <div class="preview-actions">
               <a class="btn primary" href="https://github.com/iiiPingo/pulp/releases/latest">Download Pulp</a>
               <a class="btn" href="https://github.com/iiiPingo/pulp">GitHub</a>
             </div>
           </div>
           <div class="shots">
-          <figure style="--w:420px"><a href="assets/shots/pulp-history.webp"><img src="assets/shots/pulp-history.webp" width="1005" height="1373" alt="Pulp window listing copied text, a link, an image and files" loading="lazy"></a><figcaption>Clipboard history</figcaption></figure>
+          <figure style="--w:420px"><a href="assets/shots/pulp-history-oled.webp"><span class="duo"><img src="assets/shots/pulp-history-oled.webp" width="1016" height="1399" alt="Pulp window listing clipboard entries, with the copied text blurred" loading="lazy"><img class="t-dark" src="assets/shots/pulp-history-dark.webp" width="1016" height="1399" alt="" aria-hidden="true" loading="lazy"></span></a><figcaption>Clipboard history</figcaption></figure>
           </div>
+          <dl class="facts">
+            <div><dt>History</dt><dd>Text, links, files and images, with search, filters and pins. Arabic reads right to left.</dd></div>
+            <div><dt>Keys</dt><dd>Ctrl+Alt+V opens it, Enter pastes, Shift+Enter pastes as plain text.</dd></div>
+            <div><dt>Link cleaner</dt><dd>Strips tracking from links and unwraps redirects, with undo.</dd></div>
+            <div><dt>Private</dt><dd>Skips anything password managers mark as private.</dd></div>
+            <div><dt>Extras</dt><dd>Drag images out as .png files, zoom, and keep it on top.</dd></div>
+          </dl>
         </div>
       </section>
 
       <section class="preview" id="p-refill" aria-label="Refill preview" hidden>
         <div class="preview-in">
           <div class="preview-head">
-            <ul>
-              <li>Moves finished downloads into tidy folders.</li>
-              <li>Every move has Undo. It never overwrites or deletes on its own.</li>
-              <li>Only touches files that arrive after you set it up.</li>
-            </ul>
+            <p class="lead">Sorts your new downloads into a few tidy folders by itself, with Undo.</p>
             <div class="preview-actions">
               <a class="btn primary" href="https://github.com/iiiPingo/refill/releases/latest">Download Refill</a>
               <a class="btn" href="https://github.com/iiiPingo/refill">GitHub</a>
             </div>
           </div>
           <div class="shots">
-          <figure style="--w:640px"><a href="assets/shots/refill-home.webp"><img src="assets/shots/refill-home.webp" width="1760" height="1320" alt="Refill home page with folder counts and recent moves" loading="lazy"></a><figcaption>Home</figcaption></figure>
-          <figure style="--w:400px"><a href="assets/shots/refill-popup.webp"><img src="assets/shots/refill-popup.webp" width="960" height="164" alt="Refill popup with Undo and Show buttons" loading="lazy"></a><figcaption>After each move</figcaption></figure>
+          <figure style="--w:640px"><a href="assets/shots/refill-home-oled.webp"><span class="duo"><img src="assets/shots/refill-home-oled.webp" width="1760" height="1320" alt="Refill home page with folder counts and recent moves" loading="lazy"><img class="t-dark" src="assets/shots/refill-home-dark.webp" width="1760" height="1320" alt="" aria-hidden="true" loading="lazy"></span></a><figcaption>Home</figcaption></figure>
+          <figure style="--w:400px"><a href="assets/shots/refill-popup-oled.webp"><span class="duo"><img src="assets/shots/refill-popup-oled.webp" width="960" height="164" alt="Refill popup with Undo and Show buttons" loading="lazy"><img class="t-dark" src="assets/shots/refill-popup-dark.webp" width="960" height="164" alt="" aria-hidden="true" loading="lazy"></span></a><figcaption>After each move</figcaption></figure>
           </div>
+          <dl class="facts">
+            <div><dt>Sorting</dt><dd>Finished downloads move into Images, Videos, Audio, Documents, Installers, Archives, Folders or Other, with logos and profile pictures kept apart.</dd></div>
+            <div><dt>Careful</dt><dd>Only files that arrive after setup. It never overwrites or deletes on its own, and waits for partial downloads.</dd></div>
+            <div><dt>Leaves alone</dt><dd>Running programs, apps that start with Windows or have shortcuts, portable tools, hidden files and Pour's folder.</dd></div>
+            <div><dt>Gallery</dt><dd>Browse photos, videos and songs, play them in a quick player, and drag them into Discord.</dd></div>
+            <div><dt>Rules and clean up</dt><dd>Set rules by website or file name. Clean up sends old installers, duplicates and leftovers to the Recycle Bin when you click.</dd></div>
+            <div><dt>No tray icon</dt><dd>Closing the window leaves a tiny hidden watcher. Pause it for an hour or until you resume.</dd></div>
+          </dl>
           <p class="mem">About 9 MB of memory when idle.</p>
         </div>
       </section>
