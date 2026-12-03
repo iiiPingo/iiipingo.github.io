@@ -97,10 +97,57 @@ footer {
 /* Hero */
 main { flex: 1; }
 
+/* The first screen is only the hero; previews arrive on scroll */
 .hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 62px);
+  min-height: calc(100svh - 62px);
   text-align: center;
-  padding: 88px 0 72px;
+  padding: 24px 0 86px;
 }
+.hero { isolation: isolate; }
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: min(640px, 100%);
+  height: 420px;
+  translate: -50% -62%;
+  background: radial-gradient(closest-side, var(--accent), transparent);
+  opacity: .09;
+  pointer-events: none;
+  animation: glow 1.8s ease both;
+}
+.hero > :not(.cue) { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+.hero > h1 { animation-delay: .08s; }
+.hero > .sub { animation-delay: .16s; }
+.hero > .lede { animation-delay: .22s; }
+.hero > .actions { animation-delay: .3s; }
+.hero > .note { animation-delay: .38s; }
+@keyframes glow { from { opacity: 0; scale: .7; } }
+.cue {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  margin-left: -22px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: color .15s ease;
+  animation: fade 1s ease .8s both, bob 2.4s ease-in-out 1.8s infinite;
+}
+@keyframes fade { from { opacity: 0; } }
+.cue:hover { color: var(--text); }
+@keyframes bob { 50% { translate: 0 6px; } }
 .hero-icon {
   border-radius: 20px;
   margin-bottom: 20px;
@@ -164,7 +211,43 @@ h1 {
 }
 
 /* Minibar tour */
-.tour { margin: -16px 0 72px; text-align: center; }
+.tour { margin: 0 0 112px; padding-top: 32px; text-align: center; }
+.title {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+/* The Minibar window: leans back, then settles flat as it is scrolled to. --p goes 0 to 1 (app.js) */
+.stage {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, max(480px, calc((100vh - 210px) * 1.294)));
+  max-width: 100%;
+  margin: 22px auto 0;
+  perspective: 1400px;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 8% 4% -4%;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--accent);
+  filter: blur(90px);
+  opacity: calc(var(--p, 1) * .13);
+}
+.stage > a {
+  transform-origin: 50% 0;
+  transform: rotateX(calc((1 - var(--p, 1)) * 22deg)) scale(calc(.88 + var(--p, 1) * .12));
+  opacity: calc(.2 + var(--p, 1) * .8);
+}
+.stage img { box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8); }
+.tour .duo { transition: opacity .18s ease, transform .35s cubic-bezier(.2, .7, .2, 1); }
+.tour .duo.swap { opacity: .15; transform: translateY(8px); }
+.tour-text { transition: opacity .18s ease; }
+.tour-text.swap { opacity: 0; }
 .tour img,
 .shots img {
   display: block;
@@ -182,10 +265,11 @@ h1 {
 .duo > img { grid-area: 1 / 1; }
 .duo > .t-dark { opacity: 0; transition: opacity .25s ease; }
 [data-theme="dark"] .duo > .t-dark { opacity: 1; }
-.tour-text { max-width: 560px; margin: 14px auto 0; font-size: 14px; }
+.tour-text { max-width: 560px; margin: 24px auto 0; font-size: 15px; }
 .tour-more { max-width: 560px; margin: 6px auto 0; font-size: 13px; color: var(--muted); }
 .tour a { border-radius: 12px; }
 .tabs {
+  position: relative;
   display: inline-flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -196,7 +280,19 @@ h1 {
   border: 1px solid var(--border);
   border-radius: 999px;
 }
+/* the highlight that slides between tabs */
+.tabs .pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  background: var(--card-hover);
+  transition: transform .35s cubic-bezier(.3, .8, .25, 1), width .35s cubic-bezier(.3, .8, .25, 1);
+}
+.tabs.has-pill button[aria-pressed="true"] { background: transparent; }
 .tabs button {
+  position: relative;
+  z-index: 1;
   font: inherit;
   font-size: 13px;
   font-weight: 500;
@@ -210,7 +306,8 @@ h1 {
 }
 .tabs button:hover { color: var(--text); }
 .tabs button[aria-pressed="true"] { background: var(--card-hover); color: var(--text); }
-.hint { margin: 0 0 14px; text-align: center; font-size: 13px; color: var(--muted); }
+.apps-head { margin: 0 0 26px; text-align: center; }
+.apps-head p { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
 
 /* App grid */
 .apps {
@@ -220,6 +317,10 @@ h1 {
   padding-bottom: 72px;
 }
 .card {
+  --tint: var(--accent);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -227,14 +328,24 @@ h1 {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 16px;
-  transition: background-color .15s ease, border-color .15s ease, transform .15s ease;
+  transition: border-color .25s ease, transform .25s cubic-bezier(.2, .7, .2, 1);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(220px circle at var(--mx, 30px) var(--my, 50%), var(--tint), transparent 70%);
+  opacity: 0;
+  transition: opacity .3s ease;
 }
 .card:hover {
-  background: var(--card-hover);
   border-color: var(--border-hover);
-  transform: translateY(-1px);
+  transform: translateY(-3px);
 }
-.card img { flex: none; border-radius: 10px; }
+.card:hover::before { opacity: .17; }
+.card img { flex: none; border-radius: 10px; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.card:hover img { transform: scale(1.08); }
 .card h2 {
   margin: 0;
   font-size: 16px;
@@ -246,10 +357,8 @@ h1 {
   color: var(--muted);
 }
 
-.card[aria-expanded="true"] {
-  background: var(--card-hover);
-  border-color: var(--accent);
-}
+.card[aria-expanded="true"] { border-color: var(--tint); }
+.card[aria-expanded="true"]::before { opacity: .2; }
 
 /* Preview that drops in under the picked app's row */
 .preview {
@@ -258,7 +367,7 @@ h1 {
   grid-template-rows: 0fr;
   opacity: 0;
   scroll-margin-top: 16px;
-  transition: grid-template-rows .28s ease, opacity .2s ease;
+  transition: grid-template-rows .45s cubic-bezier(.3, .8, .25, 1), opacity .3s ease;
 }
 .preview[hidden] { display: none; }
 .preview.open { grid-template-rows: 1fr; opacity: 1; }
@@ -335,6 +444,22 @@ h1 {
 .shots figcaption { margin-top: 8px; text-align: center; font-size: 12px; color: var(--muted); }
 .mem { margin: 0; padding: 12px 24px 16px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--muted); }
 
+/* Scroll reveal (only with JavaScript). Uses translate/scale so card hover still works. */
+.js .reveal { opacity: 0; }
+.js .reveal.in { animation: rise .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0s) both; }
+@keyframes rise {
+  from { opacity: 0; translate: 0 28px; }
+  to { opacity: 1; translate: 0 0; }
+}
+/* Screenshots inside an opened app preview follow the panel in, one after another */
+.preview.open .shots figure { animation: rise .7s cubic-bezier(.2, .7, .2, 1) .1s both; }
+.preview.open .shots figure + figure { animation-delay: .22s; }
+.preview.open .facts > div { animation: rise .6s cubic-bezier(.2, .7, .2, 1) .26s both; }
+.preview.open .facts > div:nth-child(2n) { animation-delay: .32s; }
+.zoom[open] img { animation: pop .3s cubic-bezier(.2, .7, .2, 1); }
+.zoom[open]::backdrop { animation: fade .3s ease; }
+@keyframes pop { from { opacity: 0; scale: .95; } }
+
 /* Full size screenshot */
 .zoom {
   max-width: 96vw;
@@ -377,8 +502,9 @@ footer p { margin: 6px 0 0; opacity: .75; }
 }
 @media (max-width: 520px) {
   .top { padding-top: 16px; }
-  .hero { padding: 56px 0 48px; }
-  .tour { margin-bottom: 48px; }
+  .hero { min-height: calc(100vh - 54px); min-height: calc(100svh - 54px); }
+  .tour { margin-bottom: 72px; }
+  .stage { width: 100%; }
   .preview-head { padding: 18px 18px 0; }
   .shots { padding: 18px; }
   .facts { grid-template-columns: 1fr; padding: 18px; }
@@ -391,6 +517,11 @@ footer p { margin: 6px 0 0; opacity: .75; }
   .actions .btn { flex: 1 1 100%; justify-content: center; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  * { transition: none !important; animation: none !important; }
+  .js .reveal { opacity: 1; }
+  .stage { --p: 1 !important; }
 }

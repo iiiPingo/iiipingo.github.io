@@ -20,6 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script>if("IntersectionObserver" in window)document.documentElement.classList.add("js")</script>
   <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="oled")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -42,43 +43,50 @@
         <a class="btn" href="https://github.com/iiiPingo/minibar">Source</a>
       </div>
       <p class="note">Windows 10 and 11. Free, no account, no ads.<br>Native Windows apps. Most idle under 30 MB of memory.</p>
+      <a class="cue" href="#tour" aria-label="Scroll to the previews"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </section>
 
-    <section class="tour" aria-label="Minibar preview">
-      <a id="tour-link" href="assets/shots/minibar-apps-oled.webp"><span class="duo"><img id="tour-img" src="assets/shots/minibar-apps-oled.webp" width="1760" height="1360" alt="Minibar Apps page with start, stop and startup switches for each app"><img id="tour-img-dark" class="t-dark" src="assets/shots/minibar-apps-dark.webp" width="1760" height="1360" alt="" aria-hidden="true"></span></a>
-      <div class="tabs" role="group" aria-label="Minibar pages">
+    <section class="tour" id="tour" aria-label="Minibar preview">
+      <h2 class="title reveal">Everything in one window.</h2>
+      <div class="tabs reveal" role="group" aria-label="Minibar pages" style="--d:.08s">
         <button type="button" data-shot="minibar-apps" data-alt="Minibar Apps page with start, stop and startup switches for each app" data-text="Install each app from GitHub in one click, start or stop it, set it to start with Windows, and open its folders and logs." aria-pressed="true">Apps</button>
         <button type="button" data-shot="minibar-updates" data-alt="Minibar Updates page showing every app up to date" data-text="Updates come from each app's releases, with a backup you can roll back to. Auto can be switched on per app." aria-pressed="false">Updates</button>
         <button type="button" data-shot="minibar-displays" data-alt="Minibar Displays page with brightness sliders for each screen" data-text="Brightness for every screen, a night schedule, refresh rate and input switching." aria-pressed="false">Displays</button>
         <button type="button" data-shot="minibar-memory" data-alt="Minibar Memory page listing the apps using the most RAM" data-text="The apps using the most RAM, each with a Close button, plus Clean RAM." aria-pressed="false">Memory</button>
       </div>
-      <p id="tour-text" class="tour-text" aria-live="polite">Install each app from GitHub in one click, start or stop it, set it to start with Windows, and open its folders and logs.</p>
-      <p class="tour-more">It also backs up every app's settings to one zip, themes them all at once, and keeps Juice batteries and Refill's last move in its side menu.</p>
+      <div class="stage">
+        <a id="tour-link" href="assets/shots/minibar-apps-oled.webp"><span class="duo"><img id="tour-img" src="assets/shots/minibar-apps-oled.webp" width="1760" height="1360" alt="Minibar Apps page with start, stop and startup switches for each app"><img id="tour-img-dark" class="t-dark" src="assets/shots/minibar-apps-dark.webp" width="1760" height="1360" alt="" aria-hidden="true"></span></a>
+      </div>
+      <p id="tour-text" class="tour-text reveal" aria-live="polite" style="--d:.18s">Install each app from GitHub in one click, start or stop it, set it to start with Windows, and open its folders and logs.</p>
+      <p class="tour-more reveal" style="--d:.24s">It also backs up every app's settings to one zip, themes them all at once, and keeps Juice batteries and Refill's last move in its side menu.</p>
     </section>
 
-    <p class="hint">Pick an app to preview it.</p>
+    <div class="apps-head reveal">
+      <h2 class="title">Six small apps.</h2>
+      <p>Pick one to look inside.</p>
+    </div>
     <section class="apps" aria-label="Apps">
-      <a class="card" data-app="echoa" href="https://github.com/iiiPingo/echoa">
+      <a class="card reveal" style="--d:0s;--tint:#C98F5C" data-app="echoa" href="https://github.com/iiiPingo/echoa">
         <img src="assets/echoa.png" alt="" width="40" height="40">
         <div><h2>Echoa</h2><p>Volume mixer for the tray.</p></div>
       </a>
-      <a class="card" data-app="fizz" href="https://github.com/iiiPingo/fizz">
+      <a class="card reveal" style="--d:.08s;--tint:#EC5C8E" data-app="fizz" href="https://github.com/iiiPingo/fizz">
         <img src="assets/fizz.png" alt="" width="40" height="40">
         <div><h2>Fizz</h2><p>In-game performance overlay.</p></div>
       </a>
-      <a class="card" data-app="juice" href="https://github.com/iiiPingo/juice">
+      <a class="card reveal" style="--d:.16s;--tint:#6FCB74" data-app="juice" href="https://github.com/iiiPingo/juice">
         <img src="assets/juice.png" alt="" width="40" height="40">
         <div><h2>Juice</h2><p>Battery levels of wireless devices.</p></div>
       </a>
-      <a class="card" data-app="pour" href="https://github.com/iiiPingo/pour">
+      <a class="card reveal" style="--d:0s;--tint:#D86A4C" data-app="pour" href="https://github.com/iiiPingo/pour">
         <img src="assets/pour.png" alt="" width="40" height="40">
         <div><h2>Pour</h2><p>Video and audio downloader.</p></div>
       </a>
-      <a class="card" data-app="pulp" href="https://github.com/iiiPingo/pulp">
+      <a class="card reveal" style="--d:.08s;--tint:#F0984A" data-app="pulp" href="https://github.com/iiiPingo/pulp">
         <img src="assets/pulp.png" alt="" width="40" height="40">
         <div><h2>Pulp</h2><p>Clipboard history and link cleaner.</p></div>
       </a>
-      <a class="card" data-app="refill" href="https://github.com/iiiPingo/refill">
+      <a class="card reveal" style="--d:.16s;--tint:#DDAE4C" data-app="refill" href="https://github.com/iiiPingo/refill">
         <img src="assets/refill.png" alt="" width="40" height="40">
         <div><h2>Refill</h2><p>Sorts new downloads into folders.</p></div>
       </a>
