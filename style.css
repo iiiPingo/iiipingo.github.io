@@ -371,7 +371,6 @@ h1 {
   letter-spacing: .08em;
   vertical-align: 2px;
 }
-.preview .soon { margin: 0; font-size: 13px; color: var(--muted); }
 .preview-head + .facts { margin-top: 20px; }
 
 .card[aria-expanded="true"] { border-color: var(--tint); }
