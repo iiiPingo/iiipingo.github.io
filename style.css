@@ -357,6 +357,23 @@ h1 {
   color: var(--muted);
 }
 
+/* Blend, still in beta: its own full row under the six */
+.card.wide { grid-column: 1 / -1; justify-content: center; }
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border: 1px solid var(--tint, #4CA8FF);
+  border-radius: 999px;
+  color: var(--tint, #4CA8FF);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  vertical-align: 2px;
+}
+.preview .soon { margin: 0; font-size: 13px; color: var(--muted); }
+.preview-head + .facts { margin-top: 20px; }
+
 .card[aria-expanded="true"] { border-color: var(--tint); }
 .card[aria-expanded="true"]::before { opacity: .2; }
 
