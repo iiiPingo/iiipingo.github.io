@@ -458,6 +458,8 @@ h1 {
 
 .shots figcaption { margin-top: 8px; text-align: center; font-size: 12px; color: var(--muted); }
 .mem { margin: 0; padding: 12px 24px 16px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--muted); }
+.mem a { text-decoration: underline; text-underline-offset: 2px; transition: color .15s ease; }
+.mem a:hover { color: var(--text); }
 
 /* Scroll reveal (only with JavaScript). Uses translate/scale so card hover still works. */
 .js .reveal { opacity: 0; }
